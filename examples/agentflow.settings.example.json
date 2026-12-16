@@ -1,0 +1,102 @@
+{
+  "LastProjectName": "MyAwesomeProject",
+  "LastRequirementText": "请在此填写你的项目详细需求描述（功能模块、目标平台与验收标准）",
+  "PrioritizeFrontierArchitecture": true,
+  "SearchFrontierArchitecture": true,
+  "FrontierArchitectureHint": "",
+  "AutoOpenAgentSessions": true,
+  "CloseSessionWindowOnExit": true,
+  "GuiAutoPasteAndSend": true,
+  "GuiStartupDelaySeconds": 4,
+  "DefaultSessionPermissions": {
+    "Preset": 2,
+    "AllowFileRead": true,
+    "AllowFileWrite": true,
+    "AllowShellExecute": true,
+    "AllowNetworkAccess": true,
+    "AutoApproveActions": true,
+    "RestrictToProjectFolder": true
+  },
+  "LastTestCommand": "",
+  "LastMaxFixRounds": 3,
+  "LastProjectStorageFolderPath": "",
+  "LastOutputFolderPath": "",
+  "CreateProjectSubfolder": true,
+  "OverwriteExistingOutput": true,
+  "IncludeSpecAndReport": true,
+  "IncludeAllLifecycleFilesInDelivery": true,
+  "AnalysisAgent": {
+    "Path": "examples/agents/step2_architect_agent.example.json",
+    "Mode": 0,
+    "ArgumentsTemplate": "",
+    "PassPromptViaStdin": false,
+    "TimeoutSeconds": 7200,
+    "AutoOpenNewSession": true,
+    "CloseSessionWindowOnExit": true,
+    "GuiAutoPasteAndSend": true,
+    "GuiNewSessionShortcut": "自动",
+    "UseCustomPermissions": false,
+    "Permissions": {
+      "Preset": 2,
+      "AllowFileRead": true,
+      "AllowFileWrite": true,
+      "AllowShellExecute": true,
+      "AllowNetworkAccess": true,
+      "AutoApproveActions": true,
+      "RestrictToProjectFolder": true
+    },
+    "ExtraEnvironment": {}
+  },
+  "CodingAgent": {
+    "Path": "examples/agents/step3_coder_agent.example.json",
+    "Mode": 0,
+    "ArgumentsTemplate": "",
+    "PassPromptViaStdin": false,
+    "TimeoutSeconds": 7200,
+    "AutoOpenNewSession": true,
+    "CloseSessionWindowOnExit": true,
+    "GuiAutoPasteAndSend": true,
+    "GuiNewSessionShortcut": "自动",
+    "UseCustomPermissions": false,
+    "Permissions": {
+      "Preset": 2,
+      "AllowFileRead": true,
+      "AllowFileWrite": true,
+      "AllowShellExecute": true,
+      "AllowNetworkAccess": true,
+      "AutoApproveActions": true,
+      "RestrictToProjectFolder": true
+    },
+    "ExtraEnvironment": {}
+  },
+  "TestingAgent": {
+    "Path": "examples/agents/step4_tester_agent.example.json",
+    "Mode": 0,
+    "ArgumentsTemplate": "",
+    "PassPromptViaStdin": false,
+    "TimeoutSeconds": 7200,
+    "AutoOpenNewSession": true,
+    "CloseSessionWindowOnExit": true,
+    "GuiAutoPasteAndSend": true,
+    "GuiNewSessionShortcut": "自动",
+    "UseCustomPermissions": false,
+    "Permissions": {
+      "Preset": 2,
+      "AllowFileRead": true,
+      "AllowFileWrite": true,
+      "AllowShellExecute": true,
+      "AllowNetworkAccess": true,
+      "AutoApproveActions": true,
+      "RestrictToProjectFolder": true
+    },
+    "ExtraEnvironment": {}
+  },
+  "GlobalApi": {
+    "Provider": 0,
+    "BaseUrl": "https://api.openai.com/v1",
+    "ApiKey": "${OPENAI_API_KEY}",
+    "Model": "gpt-4o",
+    "Temperature": 0.2,
+    "TimeoutSeconds": 3600
+  }
+}

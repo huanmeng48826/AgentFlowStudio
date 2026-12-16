@@ -1,0 +1,12 @@
+{
+  "name": "全栈代码编程 Agent",
+  "provider": "openai",
+  "baseUrl": "https://api.deepseek.com/v1",
+  "apiKey": "${DEEPSEEK_API_KEY}",
+  "model": "deepseek-chat",
+  "temperature": 0.2,
+  "maxTokens": null,
+  "timeoutSeconds": 7200,
+  "systemPrompt": "你是一名顶级全栈工程专家。请先阅读 `docs/PROJECT_SPEC.md`，随后在项目目录内编写完整、可运行的所有源代码、配置文件与自动化测试（严禁省略代码或写占位符），全部写入完毕后调用 `finish_step`。",
+  "extraHeaders": null
+}

@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>AgentFlowStudio</AssemblyName>
+    <RootNamespace>AgentFlowStudio.App</RootNamespace>
+    <Product>AgentFlow Studio</Product>
+    <Version>1.4.0</Version>
+    <Description>多 Agent 全自动项目开发与交付流水线</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\AgentFlowStudio.Core\AgentFlowStudio.Core.csproj" />
+  </ItemGroup>
+</Project>

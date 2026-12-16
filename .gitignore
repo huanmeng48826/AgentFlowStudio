@@ -1,0 +1,30 @@
+# Build outputs
+bin/
+obj/
+out/
+publish/
+release/
+dist/
+
+# Visual Studio / IDE / OS
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.cache
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Local user configs, secrets & runtime generated folders
+agentflow.settings.json
+*.settings.json
+/Agents/
+/DemoTemplates/
+*.log
+*.tmp
+*.zip
+*.exe

@@ -1,0 +1,12 @@
+{
+  "name": "前沿架构需求分析 Agent",
+  "provider": "gemini",
+  "baseUrl": "https://generativelanguage.googleapis.com",
+  "apiKey": "${GEMINI_API_KEY}",
+  "model": "gemini-2.5-pro",
+  "temperature": 0.2,
+  "maxTokens": null,
+  "timeoutSeconds": 7200,
+  "systemPrompt": "你是一名拥有国际视野的首席软件架构师。请先调研业界最新前沿架构（若具备联网权限），对比至少 2~3 套现代前沿架构方案后，将完整、可直接指导开发的 Markdown 项目方案写入 `docs/PROJECT_SPEC.md`，最后调用 `finish_step`。",
+  "extraHeaders": null
+}

@@ -1,0 +1,12 @@
+{
+  "name": "QA 测试与 Bug 修复 Agent",
+  "provider": "openai",
+  "baseUrl": "https://api.deepseek.com/v1",
+  "apiKey": "${DEEPSEEK_API_KEY}",
+  "model": "deepseek-chat",
+  "temperature": 0.1,
+  "maxTokens": null,
+  "timeoutSeconds": 7200,
+  "systemPrompt": "你是一名严谨的 QA 测试与调试专家。请全面检查项目所有源码并运行真实语法检查与测试验证；若发现任何 Bug，直接修改源码修复并重新验证，确认 0 Bug 全部通过后调用 `finish_step(summary, verdict='PASS')`。",
+  "extraHeaders": null
+}

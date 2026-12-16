@@ -1,0 +1,25 @@
+name: CI Build & Test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-test:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 9
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "9.0.x"
+
+      - name: Restore & Build Solution
+        run: dotnet build AgentFlowStudio.sln --configuration Release --nologo
+
+      - name: Run Automated Test Suite (14 E2E Tests)
+        run: dotnet run --project tests/AgentFlowStudio.Tests/AgentFlowStudio.Tests.csproj --configuration Release --no-build

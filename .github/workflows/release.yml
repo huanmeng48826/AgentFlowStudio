@@ -1,0 +1,78 @@
+name: Release Portable Windows EXE
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag name (e.g. v1.4.0)"
+        required: true
+        default: "v1.4.0"
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 9
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "9.0.x"
+
+      - name: Resolve Release Tag
+        id: meta
+        shell: pwsh
+        run: |
+          $tag = if ("${{ github.event_name }}" -eq "workflow_dispatch") { "${{ inputs.tag }}" } else { "${{ github.ref_name }}" }
+          echo "tag=$tag" >> $env:GITHUB_OUTPUT
+
+      - name: Build & Run Automated Tests
+        shell: pwsh
+        run: |
+          dotnet build AgentFlowStudio.sln -c Release --nologo
+          dotnet run --project tests/AgentFlowStudio.Tests/AgentFlowStudio.Tests.csproj -c Release --no-build
+
+      - name: Publish Single-File Portable EXE
+        shell: pwsh
+        run: .\build_exe.ps1
+
+      - name: Assemble Release Assets & SHA256 Checksums
+        shell: pwsh
+        run: |
+          $tag = "${{ steps.meta.outputs.tag }}"
+          $distDir = "dist/$tag"
+          $stageDir = "$distDir/portable"
+          New-Item -ItemType Directory -Force -Path $stageDir | Out-Null
+
+          Copy-Item "release/AgentFlowStudio.exe" "$distDir/AgentFlowStudio-$tag-win-x64.exe"
+          Copy-Item "release/AgentFlowStudio.exe" "$stageDir/AgentFlowStudio.exe"
+          Copy-Item "README.md" "$stageDir/README.md"
+          Copy-Item "LICENSE" "$stageDir/LICENSE"
+          Copy-Item "examples" "$stageDir/examples" -Recurse
+
+          $zipPath = "$distDir/AgentFlowStudio-$tag-win-x64-portable.zip"
+          Compress-Archive -Path "$stageDir/*" -DestinationPath $zipPath -Force
+
+          $hashes = @(
+            Get-FileHash "$distDir/AgentFlowStudio-$tag-win-x64.exe" -Algorithm SHA256
+            Get-FileHash $zipPath -Algorithm SHA256
+          ) | ForEach-Object { "$($_.Hash.ToLower())  $(Split-Path -Leaf $_.Path)" }
+          $hashes | Out-File -FilePath "$distDir/SHA256SUMS.txt" -Encoding utf8
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.meta.outputs.tag }}
+          name: AgentFlow Studio ${{ steps.meta.outputs.tag }}
+          generate_release_notes: true
+          files: |
+            dist/${{ steps.meta.outputs.tag }}/AgentFlowStudio-${{ steps.meta.outputs.tag }}-win-x64.exe
+            dist/${{ steps.meta.outputs.tag }}/AgentFlowStudio-${{ steps.meta.outputs.tag }}-win-x64-portable.zip
+            dist/${{ steps.meta.outputs.tag }}/SHA256SUMS.txt

@@ -1,0 +1,79 @@
+<Window x:Class="AgentFlowStudio.App.Views.ApiSettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="全局大模型 API 配置（供 .md/.txt 及共享配置型 Agent 使用）"
+        Width="580" Height="490"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        Background="{StaticResource BgRootBrush}">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="0,0,0,14">
+            <TextBlock Text="全局默认 API 设置" FontSize="17" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}"/>
+            <TextBlock Text="当步骤指定 .md/.txt 角色提示词路径或 .json 中未单独填写接口信息时，自动复用以下配置。"
+                       FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,4,0,10"/>
+            <WrapPanel>
+                <Button Content="OpenAI" Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,5,5" Click="OnPresetOpenAi"/>
+                <Button Content="DeepSeek" Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,5,5" Click="OnPresetDeepSeek"/>
+                <Button Content="Claude" Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,5,5" Click="OnPresetAnthropic"/>
+                <Button Content="Gemini" Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,5,5" Click="OnPresetGemini"/>
+                <Button Content="通义千问" Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,5,5" Click="OnPresetQwen"/>
+                <Button Content="Kimi" Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,5,5" Click="OnPresetKimi"/>
+                <Button Content="智谱 GLM" Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,5,5" Click="OnPresetZhipu"/>
+                <Button Content="硅基流动" Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,5,5" Click="OnPresetSiliconFlow"/>
+                <Button Content="OpenRouter" Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,5,5" Click="OnPresetOpenRouter"/>
+                <Button Content="Ollama 本地" Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,5,5" Click="OnPresetOllama"/>
+                <Button Content="LM Studio" Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,0,5" Click="OnPresetLmStudio"/>
+            </WrapPanel>
+        </StackPanel>
+
+        <Border Grid.Row="1" Style="{StaticResource CardBorderStyle}" Margin="0,0,0,14">
+            <StackPanel>
+                <TextBlock Text="接口协议类型" Foreground="{StaticResource TextSecondaryBrush}" FontSize="12" Margin="0,0,0,4"/>
+                <ComboBox x:Name="ProviderCombo" Margin="0,0,0,10">
+                    <ComboBoxItem Content="OpenAI 兼容接口（OpenAI / DeepSeek / 通义 / Ollama / OneAPI）"/>
+                    <ComboBoxItem Content="Anthropic Messages API（Claude）"/>
+                    <ComboBoxItem Content="Google Gemini API"/>
+                </ComboBox>
+
+                <TextBlock Text="Base URL" Foreground="{StaticResource TextSecondaryBrush}" FontSize="12" Margin="0,0,0,4"/>
+                <TextBox x:Name="BaseUrlBox" Margin="0,0,0,10"/>
+
+                <TextBlock Text="API Key（支持填写 ${OPENAI_API_KEY} 环境变量占位符）" Foreground="{StaticResource TextSecondaryBrush}" FontSize="12" Margin="0,0,0,4"/>
+                <TextBox x:Name="ApiKeyBox" Margin="0,0,0,10"/>
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="2*"/>
+                        <ColumnDefinition Width="10"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="10"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="模型名称 (Model)" Foreground="{StaticResource TextSecondaryBrush}" FontSize="12" Margin="0,0,0,4"/>
+                        <TextBox x:Name="ModelBox"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Text="温度 (Temp)" Foreground="{StaticResource TextSecondaryBrush}" FontSize="12" Margin="0,0,0,4"/>
+                        <TextBox x:Name="TempBox"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="4">
+                        <TextBlock Text="超时(秒, 0=不限)" Foreground="{StaticResource TextSecondaryBrush}" FontSize="12" Margin="0,0,0,4"/>
+                        <TextBox x:Name="TimeoutBox" ToolTip="单步 API Agent 最长超时时间（秒），0 表示不限时"/>
+                    </StackPanel>
+                </Grid>
+            </StackPanel>
+        </Border>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="取消" Style="{StaticResource SecondaryButtonStyle}" Width="84" Margin="0,0,10,0" Click="OnCancel"/>
+            <Button Content="保存配置" Style="{StaticResource PrimaryButtonStyle}" Width="110" Click="OnSave"/>
+        </StackPanel>
+    </Grid>
+</Window>
