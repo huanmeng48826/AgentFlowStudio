@@ -1,0 +1,2 @@
+69cf7d3a25d1e0fb4536e9accd42a0bd7b47d68e63d7c187226bdb2b6508879d  AgentFlowStudio-v1.4.0-win-x64.exe
+93d0fa47a774e9b94efad0186a036a48f2d536801974a3e814cd2842c3ce10bf  AgentFlowStudio-v1.4.0-win-x64-portable.zip
